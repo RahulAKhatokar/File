@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>For You 💌</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Lato:wght@300;400&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      min-height: 100vh;
+      background: #0a0a0f;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Lato', sans-serif;
+      overflow: hidden;
+    }
+
+    /* Starfield */
+    .stars {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+    }
+    .star {
+      position: absolute;
+      border-radius: 50%;
+      background: #fff;
+      animation: twinkle var(--dur) ease-in-out infinite alternate;
+      opacity: 0;
+    }
+    @keyframes twinkle {
+      from { opacity: 0.1; transform: scale(0.8); }
+      to   { opacity: 0.9; transform: scale(1.2); }
+    }
+
+    .envelope-wrap {
+      position: relative;
+      z-index: 10;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 36px;
+      animation: fadeUp 1.4s ease both;
+    }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(40px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .envelope {
+      width: 120px;
+      height: 84px;
+      position: relative;
+      filter: drop-shadow(0 0 24px rgba(255,120,140,0.6));
+      animation: pulse 3s ease-in-out infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50%       { transform: scale(1.07); }
+    }
+
+    .tagline {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: clamp(1.1rem, 3vw, 1.5rem);
+      color: rgba(255,255,255,0.55);
+      letter-spacing: 0.04em;
+      text-align: center;
+    }
+
+    .cta-btn {
+      display: inline-block;
+      padding: 16px 44px;
+      border-radius: 60px;
+      background: linear-gradient(135deg, #ff6b8a, #ff4471);
+      color: #fff;
+      font-family: 'Playfair Display', serif;
+      font-size: 1.15rem;
+      letter-spacing: 0.08em;
+      text-decoration: none;
+      box-shadow: 0 0 30px rgba(255,68,113,0.5), 0 0 60px rgba(255,68,113,0.2);
+      transition: transform 0.25s, box-shadow 0.25s;
+      position: relative;
+      overflow: hidden;
+    }
+    .cta-btn::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(255,255,255,0.25), transparent);
+      opacity: 0;
+      transition: opacity 0.25s;
+    }
+    .cta-btn:hover { transform: translateY(-3px) scale(1.04); box-shadow: 0 0 50px rgba(255,68,113,0.7), 0 0 100px rgba(255,68,113,0.3); }
+    .cta-btn:hover::after { opacity: 1; }
+
+    .hearts-float {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+    }
+    .fheart {
+      position: absolute;
+      bottom: -60px;
+      font-size: var(--fs);
+      animation: floatUp var(--dur2) ease-in infinite;
+      animation-delay: var(--del);
+      opacity: 0;
+    }
+    @keyframes floatUp {
+      0%   { opacity: 0;   transform: translateY(0) rotate(0deg); }
+      10%  { opacity: 0.8; }
+      90%  { opacity: 0.4; }
+      100% { opacity: 0;   transform: translateY(-110vh) rotate(360deg); }
+    }
+  </style>
+</head>
+<body>
+
+<div class="stars" id="stars"></div>
+<div class="hearts-float" id="hearts"></div>
+
+<div class="envelope-wrap">
+  <!-- Envelope SVG -->
+  <svg class="envelope" viewBox="0 0 120 84" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <rect x="2" y="2" width="116" height="80" rx="8" fill="#1a0010" stroke="#ff4471" stroke-width="2.5"/>
+    <path d="M2 10 L60 52 L118 10" stroke="#ff4471" stroke-width="2.5" fill="none"/>
+    <!-- heart on flap -->
+    <path d="M60 34 C60 34 51 25 51 20 C51 16 54 13 57.5 13 C59 13 60 14 60 14 C60 14 61 13 62.5 13 C66 13 69 16 69 20 C69 25 60 34 60 34Z" fill="#ff4471" opacity="0.85"/>
+  </svg>
+
+  <p class="tagline">I have something to tell you…</p>
+
+  <a class="cta-btn" href="letter.html">Click Here 💌</a>
+</div>
+
+<script>
+  // Stars
+  const starsEl = document.getElementById('stars');
+  for (let i = 0; i < 160; i++) {
+    const s = document.createElement('div');
+    s.className = 'star';
+    const size = Math.random() * 2.5 + 0.5;
+    s.style.cssText = `
+      width:${size}px; height:${size}px;
+      left:${Math.random()*100}vw; top:${Math.random()*100}vh;
+      --dur:${(Math.random()*3+1.5).toFixed(1)}s;
+      animation-delay:${(Math.random()*4).toFixed(1)}s;
+    `;
+    starsEl.appendChild(s);
+  }
+
+  // Floating hearts
+  const heartsEl = document.getElementById('hearts');
+  const EMOJIS = ['❤️','🌹','💕','✨','💖','🫀','💗'];
+  for (let i = 0; i < 18; i++) {
+    const h = document.createElement('div');
+    h.className = 'fheart';
+    h.textContent = EMOJIS[Math.floor(Math.random()*EMOJIS.length)];
+    h.style.cssText = `
+      left:${Math.random()*100}vw;
+      --fs:${(Math.random()*1.2+0.8).toFixed(1)}rem;
+      --dur2:${(Math.random()*8+7).toFixed(1)}s;
+      --del:${(Math.random()*10).toFixed(1)}s;
+    `;
+    heartsEl.appendChild(h);
+  }
+</script>
+</body>
+</html>
